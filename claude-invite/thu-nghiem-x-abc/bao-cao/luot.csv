@@ -1,0 +1,5 @@
+﻿job,i,arm,block,kind,state,yield_reason,scroll_px,start,seconds,total,too_recent,too_old,eligible,linked,first_eligible_s,earliest,latest,known_posts,targets,unconfirmed,new,applied,network
+140,0,A,1,reply,end,,,2026-12-27T16:20:16+07:00,17.063,1,0,0,1,1,4.062,2026-09-25,2026-09-25,1,1,0,0,0,"{""other 200"": 12, ""SearchTimeline 200"": 2}"
+140,1,B,1,reply,end,,,2026-12-27T16:20:35+07:00,19.004,14,0,0,14,14,4.009,2026-07-20,2026-09-25,14,13,1,0,0,"{""other 200"": 15, ""SearchTimeline 200"": 1}"
+140,2,C,1,reply,end,,,2026-12-27T16:20:56+07:00,20.007,12,12,0,0,0,,2026-12-26,2026-12-27,0,0,0,0,0,"{""other 200"": 13, ""SearchTimeline 200"": 1}"
+140,3,D,1,control,access,Đã nhường tab,,2026-12-27T16:21:18+07:00,16.012,1,0,0,1,1,3.066,2026-09-27,2026-09-27,1,1,0,0,0,"{""other 200"": 16, ""TweetResultByRestId 200"": 1, ""TweetDetail 200"": 1}"

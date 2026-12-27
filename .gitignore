@@ -1,0 +1,49 @@
+# Local interpreter and build output
+__pycache__/
+*.py[cod]
+.venv/
+.desktop-libs/
+.pytest_cache/
+node_modules/
+build/
+dist/
+*.zip
+*.bak
+*.tmp
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local credentials, storage and personal exports
+.env*
+*.pem
+*.key
+*.pfx
+*.sqlite*
+*.db
+*.db-*
+*.log
+*.har
+*.jsonl
+*.ndjson
+*.txt
+!/claude-invite/kenh-cong-khai.txt
+*.json
+!/claude-invite/extension/manifest.json
+*.csv
+!/claude-invite/thu-nghiem-x-abc/bao-cao/*.csv
+codex-session-*
+cookies*
+Cookies*
+Chrome-X/
+User Data/
+**/native/launch.cmd
+**/native/local.claude.invites.json
+
+# Temporary scripts for live sessions, DevTools and browser captures
+/claude-invite/extension/study*
+/kiem-chung-link-x-123/**/devtools-*/
+/kiem-chung-link-x-123/**/*.png
+*.webm
+*.trace

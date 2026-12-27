@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho vé Claude · Trình duyệt riêng</title><link rel="icon" type="image/png" href="icons/ticket-32.png"><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img width="48" height="48" src="icons/ticket-128.png" alt="">Vé Claude · Riêng</div>
+<nav><button id="home" class="selected">Kho vé</button><button id="vault">Lưu trữ <small id="archCount">0</small></button><button id="logs">Lịch sử</button></nav>
+<span id="connection">Đang kết nối…</span>
+<div class="tools"><button id="reload" aria-label="Làm mới dữ liệu" title="Làm mới dữ liệu"></button><button id="theme" aria-label="Giao diện tối"></button><button id="help" aria-label="Hướng dẫn" title="Hướng dẫn"></button></div></div></header>
+<main class="wrap">
+<div class="bar heading"><div><h1 id="title">Kho vé</h1><p id="tip">Bấm số vé để xem chi tiết. Chọn Gỡ để chuyển vé vào lưu trữ.</p></div>
+<div class="actions"><button id="review">Kiểm tra lại kho</button><button id="find" class="primary">Tìm vé mới</button></div></div>
+<section id="holds" aria-live="polite" hidden></section>
+<section id="session" hidden>
+<div class="bar"><b id="sessionName"></b><span id="time"></span><div class="actions"><button id="toggle">Tạm dừng</button><button id="stop" class="danger">Dừng</button></div></div>
+<progress id="progress" max="100" value="0"></progress><p id="summary"></p><div id="feed"></div>
+</section>
+<section id="inventory">
+<div id="cards"></div>
+<div class="box">
+<div class="toolbar">
+<div class="searchBox"><input id="query" type="search" placeholder="Tìm số vé hoặc link" aria-label="Tìm vé"><kbd>Ctrl K</kbd></div>
+<select id="source" aria-label="Nguồn"><option value="">Mọi nguồn</option><option>X</option><option>Facebook</option><option>Reddit</option></select>
+<select id="state" aria-label="Trạng thái"></select>
+<button id="clearFilters" title="Xóa bộ lọc" disabled>Xóa lọc</button>
+<span class="spacer"></span>
+<button id="importBtn">Nhập link</button><button id="exportBtn" title="Xuất các vé đã áp dụng trong kho">Xuất TXT</button>
+</div>
+<div class="scroll"><table><thead><tr><th>Vé / Link</th><th>Nguồn</th><th>Ngày đăng</th><th>Trạng thái</th><th>Đã kiểm tra</th><th class="right">Thao tác</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" hidden></div><div class="bar foot"><span id="range"></span><div class="actions"><button id="prev">Trước</button><button id="next">Sau</button></div></div>
+</div></section>
+<section id="history" hidden></section>
+</main>
+<button id="toTop" title="Lên đầu trang" aria-label="Lên đầu trang" hidden></button>
+<dialog id="detail" aria-labelledby="detailTitle">
+<div class="bar"><h2 id="detailTitle">Chi tiết vé</h2><button class="close" aria-label="Đóng">×</button></div>
+<div id="detailBody"></div><div class="end"><button class="close">Đóng</button><button id="copyDetail" class="primary">Chép link</button></div>
+</dialog>
+<dialog id="setup"><form id="options">
+<div class="bar"><h2 id="formTitle"></h2><button type="button" class="close" aria-label="Đóng">×</button></div>
+<div id="searchFields">
+<h3>X · Trình duyệt riêng</h3>
+<p id="sourceHelp">Đọc bài và phản hồi trong Chrome riêng. Có thể đóng bảng khi đang chạy. Đăng nhập lần đầu bằng nút bên dưới, sau đó đóng cửa sổ đăng nhập.</p>
+<p id="keywordHelp">Ưu tiên URL và “Claude guest pass”, chia theo khoảng 14 ngày. Mỗi lượt tìm có thể gặp cả bài đã đọc.</p>
+<button type="button" id="network">Mở hồ sơ X để đăng nhập</button>
+<p id="warning" role="alert" class="danger" hidden></p>
+<label class="light"><input type="checkbox" id="light" checked> Tải nhẹ · bỏ ảnh, video và phông chữ trong tab quét</label>
+<div class="cols"><label>Thời gian<select id="duration"><option value="first">Đến vé mới đầu tiên</option><option value="15">15 phút</option><option value="30" selected>30 phút</option><option value="60">60 phút</option><option value="custom">Tùy chọn</option></select></label>
+<label>Tuổi bài tối thiểu<select id="months"></select></label></div>
+<label id="customField" hidden>Số phút (1 – 240)<input id="minutes" type="number" min="1" max="240" value="30"></label>
+</div>
+<div id="reviewFields"><h3>Chọn vé để kiểm tra</h3><select id="scope">
+<option value="live">Bỏ qua vé không khả dụng và link lỗi</option><option value="ok">Chỉ vé đã áp dụng</option><option value="pending">Chờ kiểm tra, chưa rõ và chỉ đăng nhập</option><option value="all">Toàn bộ kho, kể cả vé không khả dụng và link lỗi</option>
+<option value="queued">Chỉ link đang chờ kiểm tra</option></select>
+<p>Bỏ qua vé đã gỡ. Kết quả mới sẽ thay thế trạng thái cũ.</p></div>
+<details><summary>Tùy chọn nâng cao</summary>
+<p>Mỗi vé được kiểm tra trong một phiên sạch, tách khỏi tài khoản X.</p>
+<div id="advancedSearch"><label><input type="checkbox" id="unknownDates" checked> Giữ bài không rõ ngày</label>
+<label><input type="checkbox" id="threads" checked> Mở bài để đọc bình luận</label>
+<label><input type="checkbox" id="more" checked> Bấm “Xem thêm bình luận”</label>
+<label><input type="checkbox" id="includeTrial"> Tìm thêm “Claude Pro trial” trên X sau hai nhóm chính</label>
+<label><input type="checkbox" id="wide"> Lấy cả link rút gọn thiếu ngữ cảnh Claude</label></div>
+</details><p>Khi Claude từ chối kiểm tra vé hoặc X yêu cầu xác minh, phiên sẽ tạm dừng và giữ các link còn chờ.</p>
+<div class="end"><button type="button" class="close">Hủy</button><button class="primary" id="go">Bắt đầu</button></div>
+</form></dialog>
+<dialog id="inputBox"><div class="bar"><h2>Nhập link</h2><button class="close" aria-label="Đóng">×</button></div>
+<p>Dán nội dung hoặc chọn file .txt. Link trùng và vé đã gỡ được bỏ qua.</p>
+<textarea id="paste" rows="6" placeholder="https://claude.ai/ref/…"></textarea><input type="file" id="file" multiple accept=".txt,text/plain">
+<div class="end"><button class="close">Hủy</button><button class="primary" id="ingest">Thêm vào kho</button></div></dialog>
+<dialog id="guide"><div class="bar"><h2>Dùng kho vé</h2><button class="close" aria-label="Đóng">×</button></div>
+<h3>1. Tìm hoặc nhập link</h3><p>Nhấn <b>Tìm vé mới</b>, chọn thời gian rồi bấm <b>Bắt đầu</b>. Mặc định chỉ tìm trên X, ưu tiên bài từ ba tháng trở lên. Bạn cũng có thể chọn <b>Nhập link</b>.</p>
+<h3>2. Kiểm tra kết quả</h3><p>Bản riêng chỉ xác nhận vé mới khi thấy thông báo đã áp dụng, gói Pro và thời hạn 7 ngày. Vé cũ sao từ V3 giữ nguyên kết quả trước đây. Bấm <b>Kiểm tra</b> trên một dòng để cập nhật trước khi dùng.</p>
+<h3>3. Gỡ vé đã dùng</h3><p>Nhấn <b>Gỡ</b> trên dòng vé. Bấm <b>Hoàn tác</b> ngay hoặc vào <b>Lưu trữ → Khôi phục</b> sau này. File TXT cũ vẫn giữ nguyên.</p>
+<h3>Khi gặp lỗi</h3><p>Chọn Lịch sử để xem lý do. Chỉ xác nhận đã xử lý khi nguồn đã cho phép truy cập trở lại. Việc xác nhận không tự khởi động phiên.</p>
+<div class="end"><button class="primary close">Đã hiểu</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="core.js"></script><script src="icons.js"></script><script src="app.js"></script></body></html>

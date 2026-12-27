@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kho vé Claude · V3.3.8</title><link rel="icon" type="image/png" href="icons/ticket-32.png"><link rel="stylesheet" href="app.css"></head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><img width="48" height="48" src="icons/ticket-128.png" alt="">Vé Claude</div>
+<nav><button id="home" class="selected">Kho vé</button><button id="vault">Lưu trữ <small id="archCount">0</small></button><button id="logs">Lịch sử</button></nav>
+<span id="connection">Đang kết nối…</span>
+<div class="tools"><button id="reload" aria-label="Làm mới dữ liệu" title="Làm mới dữ liệu"></button><button id="theme" aria-label="Giao diện tối"></button><button id="help" aria-label="Hướng dẫn" title="Hướng dẫn"></button></div></div></header>
+<main class="wrap">
+<div class="bar heading"><div><h1 id="title">Kho vé</h1><p id="tip">Bấm số vé để xem chi tiết. Chọn Gỡ để chuyển vé vào lưu trữ.</p></div>
+<div class="actions"><button id="review">Kiểm tra lại kho</button><button id="find" class="primary">Tìm vé mới</button></div></div>
+<section id="session" hidden>
+<div class="bar"><b id="sessionName"></b><span id="time"></span><div class="actions"><button id="toggle">Tạm dừng</button><button id="stop" class="danger">Dừng</button></div></div>
+<progress id="progress" max="100" value="0"></progress><p id="summary"></p>
+<label id="resumeOptions" hidden>Kiểm tra khi tiếp tục <select id="resumeEngine"></select></label>
+<div id="feed"></div>
+</section>
+<section id="inventory">
+<div id="cards"></div>
+<div class="box">
+<div class="toolbar">
+<div class="searchBox"><input id="query" type="search" placeholder="Tìm số vé hoặc link" aria-label="Tìm vé"><kbd>Ctrl K</kbd></div>
+<select id="source" aria-label="Nguồn"><option value="">Mọi nguồn</option><option>X</option><option>Facebook</option><option>Reddit</option><option>R10</option><option>Bluesky</option><option>Telegram</option><option>Linux DO</option><option>Qiita</option><option>Blog</option><option>Hacker News</option><option>Lemmy</option><option>GitHub</option></select>
+<select id="state" aria-label="Trạng thái"></select>
+<button id="clearFilters" title="Xóa bộ lọc" disabled>Xóa lọc</button>
+<span class="spacer"></span>
+<button id="importBtn">Nhập link</button><button id="exportBtn" title="Xuất các vé đã áp dụng trong kho">Xuất TXT</button>
+</div>
+<div class="scroll"><table><thead><tr><th>Vé / Link</th><th>Nguồn</th><th>Ngày đăng</th><th>Trạng thái</th><th>Đã kiểm tra</th><th class="right">Thao tác</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div id="empty" hidden></div><div class="bar foot"><span id="range"></span><div class="actions"><button id="prev">Trước</button><button id="next">Sau</button></div></div>
+</div></section>
+<section id="history" hidden></section>
+</main>
+<button id="toTop" title="Lên đầu trang" aria-label="Lên đầu trang" hidden></button>
+<dialog id="detail" aria-labelledby="detailTitle">
+<div class="bar"><h2 id="detailTitle">Chi tiết vé</h2><button class="close" aria-label="Đóng">×</button></div>
+<div id="detailBody"></div><div class="end"><button class="close">Đóng</button><button id="copyDetail" class="primary">Chép link</button></div>
+</dialog>
+<dialog id="setup"><form id="options">
+<div class="bar"><h2 id="formTitle"></h2><button type="button" class="close" aria-label="Đóng">×</button></div>
+<div id="searchFields">
+<h3>Nguồn tìm kiếm</h3>
+<div class="checks"><label><input type="checkbox" name="sources" value="X" checked> X</label><label><input type="checkbox" name="sources" value="Facebook"> Facebook</label><label><input type="checkbox" name="sources" value="Reddit"> Reddit</label></div>
+<p id="sourceHelp">Đăng nhập X trong Chrome. Giữ tab Kho vé mở khi đang chạy.</p>
+<p id="keywordHelp">X ưu tiên từ khóa và khoảng ngày ít trùng. Mặc định chỉ kiểm tra vé mới. Bài và phản hồi chia sẻ link phải có ngày và đủ tuổi đã chọn.</p>
+<button type="button" id="network">Thử kết nối X và Reddit trong Chrome</button>
+<label class="light"><input type="checkbox" id="light" checked> Tải nhẹ · bỏ ảnh, video và phông chữ trong tab quét</label>
+<div class="cols"><label>Thời gian<select id="duration"><option value="15">15 phút</option><option value="30" selected>30 phút</option><option value="60">60 phút</option><option value="custom">Tùy chọn</option></select></label>
+<label>Tuổi bài tối thiểu<select id="months"></select></label></div>
+<label id="customField" hidden>Số phút (1 – 240)<input id="minutes" type="number" min="1" max="240" value="30"></label>
+</div>
+<div id="reviewFields"><h3>Chọn vé để kiểm tra</h3><select id="scope">
+<option value="live">Bỏ qua vé không khả dụng, link lỗi và mã khác chương trình</option><option value="ok">Chỉ vé đã áp dụng</option><option value="pending">Chờ kiểm tra, chưa rõ và chỉ đăng nhập</option><option value="all">Toàn bộ kho hiện tại</option></select>
+<p>Bỏ qua vé đã gỡ. Kết quả mới sẽ thay thế trạng thái cũ.</p></div>
+<details><summary>Tùy chọn nâng cao</summary>
+<label>Trình duyệt kiểm tra<select id="engine"><option value="private">Ẩn danh thu nhỏ · cần quyền của tiện ích</option><option value="headless">Headless · có thể cần xác minh</option><option value="dedicated">Chrome riêng · có thể hiện cửa sổ</option></select></label>
+<div id="advancedSearch"><label><input type="checkbox" id="recheckX"> Kiểm tra lại link X từng không khả dụng, chưa rõ hoặc chỉ hiện đăng nhập</label>
+<label><input type="checkbox" id="unknownDates"> Giữ bài không rõ ngày ở nguồn khác X</label>
+<label><input type="checkbox" id="threads" checked> Mở bài để đọc bình luận</label>
+<label><input type="checkbox" id="more" checked> Bấm “Xem thêm bình luận”</label>
+<label><input type="checkbox" id="includeTrial"> Tìm thêm “Claude Pro trial” trên X</label>
+<label><input type="checkbox" id="wideX" checked> X · Lấy cả link rút gọn thiếu ngữ cảnh Claude</label>
+<label><input type="checkbox" id="wide"> Nguồn khác · Lấy cả link rút gọn thiếu ngữ cảnh Claude</label></div>
+</details><p>Kiểm tra lần lượt từng link. Phiên sẽ tạm dừng nếu trang yêu cầu xác minh hoặc giới hạn truy cập.</p>
+<div class="end"><button type="button" class="close">Hủy</button><button class="primary" id="go">Bắt đầu</button></div>
+</form></dialog>
+<dialog id="inputBox"><div class="bar"><h2>Nhập link</h2><button class="close" aria-label="Đóng">×</button></div>
+<p>Dán nội dung hoặc chọn file .txt. Link trùng và vé đã gỡ được bỏ qua.</p>
+<textarea id="paste" rows="6" placeholder="https://claude.ai/ref/…"></textarea><input type="file" id="file" multiple accept=".txt,text/plain">
+<div class="end"><button class="close">Hủy</button><button class="primary" id="ingest">Thêm vào kho</button></div></dialog>
+<dialog id="guide"><div class="bar"><h2>Dùng kho vé</h2><button class="close" aria-label="Đóng">×</button></div>
+<h3>1. Tìm hoặc nhập link</h3><p>Nhấn <b>Tìm vé mới</b>, chọn thời gian rồi bấm <b>Bắt đầu</b>. Mặc định chỉ tìm trên X, chọn bài và phản hồi có ngày từ ba tháng trở lên. X chạy trong tab nền. Giữ tab Kho vé mở, có thể thu nhỏ Chrome. Bạn cũng có thể chọn <b>Nhập link</b>.</p>
+<h3>2. Kiểm tra kết quả</h3><p>Chọn <b>Đã áp dụng</b> để xem các link từng hiện thông báo này. Bấm <b>Kiểm tra</b> trên một dòng để cập nhật trước khi dùng. Màn hình đăng nhập hoặc xác minh được xếp riêng. Vé có thể thay đổi bất cứ lúc nào.</p>
+<h3>3. Gỡ vé đã dùng</h3><p>Nhấn <b>Gỡ</b> trên dòng vé. Bấm <b>Hoàn tác</b> ngay hoặc vào <b>Lưu trữ → Khôi phục</b> sau này. File TXT cũ vẫn giữ nguyên.</p>
+<h3>Khi gặp lỗi</h3><p>Giữ tab Kho vé trong Chrome mở lúc chạy. Chọn <b>Lịch sử</b> để xem nguồn nào cần đăng nhập hay kiểm tra mạng. Reddit có thể cần VPN do bạn bật. Sau khi xử lý, bấm <b>Tiếp tục</b> nếu phiên đang tạm dừng.</p>
+<div class="end"><button class="primary close">Đã hiểu</button></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="core.js"></script><script src="icons.js"></script><script src="app.js"></script><script src="native.js"></script><script src="check.js"></script><script src="runner.js"></script></body></html>

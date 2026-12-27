@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:">
+<title>Vé #914 · Đối chiếu trong Chrome ẩn danh</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;background:#f5f4ef;color:#182d30;font:16px/1.55 system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:40px 24px 64px}
+header{max-width:860px}p{margin:8px 0 16px}
+small,.eyebrow{font-size:13px;font-weight:600;color:#476267}
+.eyebrow{letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3{margin:0;line-height:1.18;text-wrap:balance}
+h1{font:600 clamp(32px,4.5vw,48px)/1.16 Georgia,serif;margin:14px 0}
+h2{font-size:23px;margin:28px 0 14px}
+h3{font-size:17px}
+.lead{font-size:18px}
+section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+article,aside{background:white;border:1px solid #d4ddda;border-radius:14px;padding:18px}
+article{display:flex;flex-direction:column}
+article p{margin-bottom:10px}
+a{color:#075a65;text-underline-offset:.2em}
+img{width:100%;height:auto;display:block}
+code{font:600 .92em/1.6 ui-monospace,Consolas,monospace}
+.response{background:#ecf4f2;padding:10px 12px;border-radius:7px;color:#165852}
+.dummy{background:#f9edda;color:#854411}
+nav{display:flex;gap:16px;font-size:14px;flex-wrap:wrap;margin-top:auto}
+aside{margin-top:16px}
+details{margin-top:18px;border-top:1px solid #ccd5d1;padding-top:15px}
+summary{cursor:pointer;font-weight:650}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid #ccd5d1}
+@media(max-width:730px){section{grid-template-columns:1fr}main{padding:22px 14px}img{max-width:350px;margin:auto}td,th{font-size:14px}}
+@media print{body{background:white}main{padding:0}nav{display:none}article,aside{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="eyebrow">Google Chrome ẩn danh · 27/12/2026 · Giờ Việt Nam</div>
+<h1>Vé #914 không áp dụng được lúc kiểm tra</h1>
+<p class="lead">Mã tự đặt, #914 và #769 đều hiện <strong>“Liên kết giới thiệu này không còn hợp lệ”</strong>. Máy chủ trả dữ liệu riêng cho hai vé trong kho. Với mã tự đặt, máy chủ trả <code>null</code>.</p>
+</header>
+<h2>Ba mẫu trên cùng đường dẫn <code>/referral/</code></h2>
+<section>
+<article>
+<small>03:47:00 · VÉ CẦN KIỂM TRA</small>
+<h3>#914 · Bài chia sẻ trên R10</h3>
+<p>Vé 914 hiện Liên kết giới thiệu này không còn hợp lệ</p>
+<div class="response"><code>is_valid: false</code> · Mã khớp</div>
+<p>Phản hồi chứa mã đã mở và thông tin chiến dịch. Không có trường cho biết lý do hoặc số lượt còn lại.</p>
+<p>Ảnh và dữ liệu Network gốc được lưu riêng trên máy.</p>
+</article>
+<article>
+<small>03:48:58 · MẪU ĐỐI CHỨNG</small>
+<h3>Mã tự đặt · 10 ký tự</h3>
+<p>Mã tự đặt hiện Liên kết giới thiệu này không còn hợp lệ</p>
+<div class="response dummy"><code>null</code> · Không có bản ghi trả về</div>
+<p>Đã kiểm tra cả Response và Preview của đúng yêu cầu trong Network. Hai nơi cùng hiện giá trị JSON <code>null</code>.</p>
+<p>Ảnh và dữ liệu Network gốc được lưu riêng trên máy.</p>
+</article>
+<article>
+<small>03:49:31 · VÉ TỪNG ÁP DỤNG</small>
+<h3>#769 · Bài chia sẻ trên X</h3>
+<p>Vé 769 hiện Liên kết giới thiệu này không còn hợp lệ</p>
+<div class="response"><code>is_valid: false</code> · Mã khớp</div>
+<p>Kho ghi nhận áp dụng ở phiên #104 và không khả dụng ở phiên #105. Phản hồi lần này có cùng chiến dịch với #914.</p>
+<p>Ảnh và dữ liệu Network gốc được lưu riêng trên máy.</p>
+</article>
+</section>
+<aside>
+<h3>Cùng mã tự đặt sau <code>/ref/</code> lúc 03:49:55</h3>
+<p>Trang ghi <strong>“Không tìm thấy trang”</strong>. Chrome nhận HTTP 200 cho tài liệu. Trong thời gian quan sát, không thấy yêu cầu kiểm tra vé như ở ba mẫu trên.</p>
+<p>Ảnh và dữ liệu Network gốc được lưu riêng trên máy.</p>
+</aside>
+<h2>Vì sao kho ghi nhận tỷ lệ khác nhau theo nguồn?</h2>
+<p>Chỉ so các vé mới từ phiên tìm có cùng chế độ kiểm tra Chrome riêng, có kết quả <code>ok</code> hoặc <code>dead</code>. Bỏ nhóm nhập tay, vé kiểm tra lại và kết quả chưa xác định. Tỷ lệ dưới đây tính theo ngày đăng bài.</p>
+<table>
+<thead><tr><th>Ngày đăng năm 2026</th><th>X</th><th>Nguồn ngoài X</th></tr></thead>
+<tbody>
+<tr><td>01/06 – 31/08</td><td>9/74 (12,16%)</td><td>0/73</td></tr>
+<tr><td>01/09 – 26/11</td><td>0/29</td><td>0/68</td></tr>
+</tbody>
+</table>
+<p>Ở nhóm tháng 6–8, các phiên X diễn ra từ 00:08 ngày 25/12 tới 18:21 ngày 26/12. Các phiên ngoài X diễn ra từ 20:43 tới 23:32 ngày 26/12. Hai nhóm khác thời điểm kiểm tra và cách chọn bài. Chưa xác định được nguyên nhân chênh lệch.</p>
+<p><strong>Riêng phiên #128</strong> có 129 đường dẫn khác nhau, đều dạng <code>/referral/</code> với 10 ký tự. Chỉ 28 bài thuộc nhóm tháng 6–8. Kho ghi 125 kết quả <code>dead</code> và 4 màn hình đăng nhập. Kho không lưu nội dung phản hồi máy chủ cho từng mã, nên chưa thể đếm bao nhiêu mã trả <code>null</code>. Cả #914 và #769 đều nằm ngoài 129 vé này.</p>
+<details>
+<summary>Cách đối chiếu và giới hạn của bằng chứng</summary>
+<p>Đã dùng hồ sơ Chrome có sẵn Profile 25 với cửa sổ ẩn danh riêng cho từng mẫu. Không dùng hồ sơ tạm hoặc cổng gỡ lỗi. Mở DevTools và chọn Network trước khi điều hướng. Đọc thông báo từ trang đã tải xong, chụp riêng vùng nội dung và kiểm tra yêu cầu Fetch ứng với chính mã đã mở trong Response. Cả ba yêu cầu kiểm tra trên <code>/referral/</code> đều trả HTTP 200.</p>
+<p>Liên kết DevTools dẫn tới bản tóm tắt đã loại mã vé và giá trị chiến dịch. Liên kết Trang và HTTP dẫn tới ghi nhận của tiện ích từ DOM và webRequest, theo giờ UTC. Cờ <code>login</code> chỉ cho biết trang có chữ liên quan đến đăng nhập. Một số trang có mục “Tình trạng khả dụng” ở chân trang. Ảnh thể hiện thông báo chính.</p>
+<p>Chỉ một mã tự đặt đã được thử. Chưa có bộ đếm từ người phát vé để xác nhận đã dùng hết lượt. Không thể suy ra mọi phản hồi <code>null</code> đều là mã bịa hay mọi <code>is_valid: false</code> đều là vé hết lượt. Không đăng nhập, nhận ưu đãi hoặc cập nhật kết quả trong kho.</p>
+</details>
+</main>
+</body>
+</html>

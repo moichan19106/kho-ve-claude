@@ -1,0 +1,4 @@
+﻿job,i,arm,block,kind,state,yield_reason,scroll_px,start,seconds,total,too_recent,too_old,eligible,linked,first_eligible_s,earliest,latest,known_posts,targets,unconfirmed,new,applied,network
+141,0,D,1,control,yielded,active,0,2026-12-27T16:24:45+07:00,2.266,0,0,0,0,0,,,,0,0,0,0,0,"{""other 200"": 11, ""TweetResultByRestId 200"": 1, ""TweetDetail 200"": 1}"
+141,1,B,2,post,yielded,active,755,2026-12-27T16:24:49+07:00,4.383,5,3,0,2,1,3.484,2026-09-27,2026-09-28,2,1,0,0,0,"{""other 200"": 16, ""SearchTimeline 200"": 1}"
+141,2,C,2,post,yielded,active,0,2026-12-27T16:24:55+07:00,3.003,0,0,0,0,0,,,,0,0,0,0,0,"{""other 200"": 15, ""SearchTimeline 200"": 1}"
